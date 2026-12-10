@@ -1,0 +1,4 @@
+interface:
+  display_name: "业务系统接入小基"
+  short_description: "改造业务后端以支持小基 Token 鉴权，并输出一份 Markdown API 接入文档"
+  default_prompt: "使用 $zebook-business-integration 改造当前业务系统，接入小基当前用户服务 Token 鉴权，并生成一份供小基创建连接器的 Markdown API 接入文档。"
