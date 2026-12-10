@@ -22,13 +22,13 @@ git clone https://github.com/zebookcloud/zebook-business-integration.git ~/.agen
 
 ### 2. 指定服务和接口范围
 
-下面以库存服务为例。将服务名、环境、对外地址和接口范围换成你的业务信息，即可发送给 Agent。
+API 文档默认覆盖业务系统已实现的全部 API。需要限定文档范围时，在请求中明确指定。下面以库存服务为例，将服务名、环境、对外地址和接口范围换成你的业务信息，即可发送给 Agent。
 
 ```text
 使用 $zebook-business-integration 将当前业务后端接入小基。
 连接器的逻辑服务名是 inventory，目标环境是 test。
 业务 API 对外地址是 https://inventory.example.com，接口前缀是 /api。
-这次只开放库存列表查询，请从代码确认实际路由、参数和响应。
+这次只接入库存列表查询，API 文档也只收录这条接口。请从代码确认实际路由、参数和响应。
 请完成鉴权改造和本地验证，生成一份供小基创建连接器的 Markdown 文档。
 ```
 
@@ -38,7 +38,7 @@ git clone https://github.com/zebookcloud/zebook-business-integration.git ~/.agen
 
 ```text
 使用 $zebook-business-integration，只为当前服务生成连接器 API 接入文档。
-请依据现有路由和处理函数整理已开放的只读接口，并标出尚未联调的部分。
+请依据现有路由和处理函数整理全部 API，并标明各接口的小基接入状态和尚未联调的部分。
 ```
 
 同样可以只要求改造鉴权，并指定需要保护的路由。
@@ -48,6 +48,16 @@ git clone https://github.com/zebookcloud/zebook-business-integration.git ~/.agen
 Agent 会列出业务仓库中修改的文件、服务名和鉴权配置项，并报告构建、鉴权测试及联调结果。接入文档优先遵循业务仓库的目录约定。无约定时，从业务仓库根目录写入 `docs/api/<service>/<service>-connector.md`，例如 `docs/api/inventory/inventory-connector.md`。其中包含接口地址、参数、请求与响应示例、错误处理，以及写操作结果未知时的处理约定。
 
 将接入文档交给小基创建连接器。业务服务部署到目标环境、连接器安装后，先用两个测试用户分别调用同一条只读接口，核对响应和业务日志中的操作者。若当前只有本地测试条件，交付说明会列出仍需验证的联调项。
+
+## 更新技能
+
+如果已按上面的步骤用 Git 安装，在终端运行以下命令，从远程仓库拉取更新。
+
+```sh
+git -C ~/.agents/skills/zebook-business-integration pull --ff-only
+```
+
+如果安装在其他目录，将 `-C` 后的路径替换为实际安装目录。更新成功后，在业务后端仓库中新建 Codex 会话，输入 `$zebook-business-integration` 使用更新后的技能。
 
 ## 仓库文件
 
